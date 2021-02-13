@@ -81,6 +81,7 @@ Nested Forms
 Nesting is not uncommon when handling dynamic forms where a user can add as many inputs as they need. Here is a code sandbox with multiple nested forms but the basic idea is sketched out below.
 Nested Phone Validation Schema
 
+```tsx
 import { useValidation } from 'de-formed-validations';
 import { replace } from 'ramda';
 import { Phone } from 'types/phone.type';
@@ -122,9 +123,9 @@ export const PhoneValidation = () => {
     ],
   });
 };
-
+```
 Nested Pet Validation Schema
-
+```tsx
 import { useValidation } from 'de-formed-validations';
 import { Pet } from 'types/pet.type';
 import { isCat, isDog } from 'utilities/pet.utils';
@@ -174,9 +175,9 @@ export const PetValidation = () => {
     ],
   });
 };
-
+```
 Contact Validation:
-
+```tsx
 import { useValidation } from 'de-formed-validations';
 import { map } from 'ramda';
 import { Contact } from 'types/contact.type';
@@ -247,3 +248,4 @@ export const ContactValidation = () => {
     ],
   });
 };
+```
