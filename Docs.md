@@ -1,4 +1,4 @@
-## Preface
+## Elipses in Documentation
 ### {...}
 ```{...}``` represents unimportant code or unspecified file locations which have been removed from the example for clarity.
 
