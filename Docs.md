@@ -128,7 +128,7 @@ const validation = validate('name', { name: 'Bob Ross' });
 ***
 
 ### validateAll
-Runs [validate](#validate) on each property of an object and updates the [validationState](#validationState). Returns true if all validations pass.
+Reduces all keys of the validation schema to execute every validation function defined against a value and then updates the [validationState](#validationState). Returns true if all validations pass.
 
 #### Example:
 ```tsx
