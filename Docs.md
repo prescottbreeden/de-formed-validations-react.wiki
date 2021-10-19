@@ -16,7 +16,6 @@ Validation will return an object that contains:
 * setValidationState
 * [validate](#validate)
 * [validateAll](#validateAll)
-* [validateCustom](#validateCustom)
 * [validateIfTrue](#validateIfTrue)
 * [validateOnBlur](#validateOnBlur)
 * [validateOnChange](#validateOnChange)
