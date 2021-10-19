@@ -88,7 +88,6 @@ import { Phone } from 'types/phone.type';
 import { compose } from 'utilities/general.utils';
 import {
   isLength,
-  stringIsNotEmpty,
   stringIsNumbers,
 } from 'utilities/validation.utils';
 
@@ -98,27 +97,27 @@ export const PhoneValidation = () => {
     number: [
       {
         errorMessage: 'Number is required.',
-        validation: stringIsNotEmpty,
+        validation: ({ number }) => number.length > 0,
       },
       {
         errorMessage: 'Can only have digits.',
-        validation: compose(
+        validation: ({ number }) => compose(
           stringIsNumbers,
           replace(/[-.() ]/g, '')
-        ),
+        )(number),
       },
       {
         errorMessage: 'Must be 10 digits.',
-        validation: compose(
+        validation: ({ number }) => compose(
           isLength(10),
           replace(/[-.() ]/g, '')
-        ),
+        )(number),
       },
     ],
     description: [
       {
         errorMessage: 'Description is required.',
-        validation: stringIsNotEmpty,
+        validation: ({ description }) => description.length > 0,
       },
     ],
   });
@@ -129,7 +128,7 @@ Nested Pet Validation Schema
 import { useValidation } from 'de-formed-validations';
 import { Pet } from 'types/pet.type';
 import { isCat, isDog } from 'utilities/pet.utils';
-import { matchString, stringIsNotEmpty } from 'utilities/validation.utils';
+import { matchString } from 'utilities/validation.utils';
 
 // PetValidation :: () -> ValidationObject<Pet>
 export const PetValidation = () => {
@@ -137,20 +136,20 @@ export const PetValidation = () => {
     name: [
       {
         errorMessage: 'Name is required.',
-        validation: stringIsNotEmpty,
+        validation: ({ name }) => name.length > 0,
       },
     ],
     breed: [
       {
         errorMessage: 'Breed is required.',
-        validation: stringIsNotEmpty,
+        validation: ({ breed }) => breed.length > 0,
       },
       {
         errorMessage: 'Garfield is a Persian/Tabby',
-        validation: (val: string, pet: Pet) => {
+        validation: (pet: Pet) => {
           if (isCat(pet)) {
             return matchString(pet.name, 'Garfield')
-              ? matchString(val, 'Persian/Tabby')
+              ? matchString(pet.breed, 'Persian/Tabby')
               : true;
           }
           return true;
@@ -160,16 +159,16 @@ export const PetValidation = () => {
     favoriteChewToy: [
       {
         errorMessage: 'Favorite Chew Toy is required.',
-        validation: (val: string, pet: Pet) => {
-          return isDog(pet) ? stringIsNotEmpty(val) : true;
+        validation: (pet: Pet) => {
+          return isDog(pet) ? pet.favoriteChewToy.length > 0 : true;
         },
       },
     ],
     sleepingHabits: [
       {
         errorMessage: 'Sleeping Habits is required.',
-        validation: (val: string, pet: Pet) => {
-          return isCat(pet) ? stringIsNotEmpty(val) : true;
+        validation: (pet: Pet) => {
+          return isCat(pet) ? pet.sleepingHabits.length > 0 : true;
         },
       },
     ],
@@ -187,7 +186,6 @@ import {
   containsNoNumbers,
   emailIsValid,
   stringIsLessThan,
-  stringIsNotEmpty,
 } from 'utilities/validation.utils';
 import { PetValidation } from './pet.validation';
 import { PhoneValidation } from './phone.validation';
@@ -200,50 +198,50 @@ export const ContactValidation = () => {
     name: [
       {
         errorMessage: 'Name is required.',
-        validation: stringIsNotEmpty,
+        validation: ({ name }) => name.length > 0,
       },
       {
         errorMessage: 'Name cannot contain numbers.',
-        validation: containsNoNumbers,
+        validation: ({ name }) => containsNoNumbers(name),
       },
       {
         errorMessage: 'Name must be less than 40 characters.',
-        validation: stringIsLessThan(40),
+        validation: ({ name }) => stringIsLessThan(40)(name),
       },
     ],
     subscriptionEmail: [
       {
         errorMessage: 'Please provide an email.',
-        validation: (val: string, contact: Contact) => {
-          return contact.isSubcribed ? stringIsNotEmpty(val) : true;
+        validation: ({ isSubscribed, subscriptionEmail }) => {
+          return isSubcribed ? stringIsNotEmpty(subscriptionEmail) : true;
         },
       },
       {
         errorMessage: 'Email is invalid.',
-        validation: (val: string, contact: Contact) => {
-          return contact.isSubcribed ? emailIsValid(val) : true;
+        validation: ({ isSubscribed, subscriptionEmail }) => {
+          return isSubcribed ? emailIsValid(subscriptionEmail) : true;
         },
       },
     ],
     phones: [
       {
         errorMessage: 'Not all phones provided are valid.',
-        validation: compose(
+        validation: ({ phones }) => compose(
           all,
           map(validatePhone)
-        ),
+        )(phones),
       },
     ],
     dog: [
       {
         errorMessage: 'Must be a valid dog.',
-        validation: (val: Pet) => validatePet(val),
+        validation: (pet: Pet) => validatePet(pet),
       },
     ],
     cat: [
       {
         errorMessage: 'Must be a valid cat.',
-        validation: (val: Pet) => validatePet(val),
+        validation: (pet: Pet) => validatePet(pet),
       },
     ],
   });
