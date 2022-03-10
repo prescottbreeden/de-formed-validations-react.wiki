@@ -1,0 +1,392 @@
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/35798153/157611790-96f35e8b-ee4f-44e4-b3c9-1864900a02f2.png" />
+</p>
+
+# Getting Started with @De-Formed Validations
+
+## What is De-Formed?
+
+De-Formed validations is a lightweight library\*\* for building composable validations that are easy to document, easy to test, easy to implement, and easy to customize. Instead of trying to boil the ocean, De-Formed does only one thing and that is to manage a validation state based on a predefined set of predicate functions. De-Formed can be implemented with any state management and is easily extended making it spectacularly unopinionated. Think of it like lightweight, predicate-based middleware that sits between the UI and the data.
+
+\*\* it's just a reducer with a couple built-in functions.
+
+---
+
+## Validation Schema and DOM Bindings
+
+De-Formed has two pieces to manage: the `Validation Schema` and the `DOM Bindings`.
+
+### Validation Schema
+
+```ts
+const CrabValidationSchema = () => {
+  return useValidation<Crab>({
+    firstName: [
+      {
+        error: 'First Name is required.',
+        validation: ({ firstName }) => firstName.length > 0,
+      },
+    ],
+    lastName: [
+      {
+        error: 'Last Name is required.',
+        validation: ({ lastName }) => firstName.length > 0,
+      },
+    ],
+    isDancing: [
+      {
+        error: 'This crab should always be dancing!',
+        validation: ({ isDancing }) => isDancing,
+      },
+    ],
+  })
+}
+```
+
+### React
+
+```tsx
+import { useCrabValidation } from '...'
+import { transformError } from '@looker/validation'
+
+export const CrabForm: React.FC<CrabFormProps> = ({ crab, onChange }) => {
+  // extract what you need out of the validation hook
+  const {
+    getError,
+    validateAll,
+    validateOnBlur,
+    validateOnChange,
+  } = useCrabValidation()
+
+  const handleSubmit = () => {
+    // handle events for successful/unsuccessful validation
+    if (validateAll(crab)) {
+      console.log('success! heres your crab!')
+    } else {
+      console.log('data... bad!')
+    }
+  }
+
+  // Notice there is no form tag present. How you build your form is entirely
+  // up to you
+  return (
+    <>
+      <Box mb="1rem">
+        <FieldText
+          label="First Name"
+          name="firstName"
+          onBlur={validateOnBlur(crab)}
+          onChange={validateOnChange(onChange, crab)}
+          value={crab.firstName}
+          validationMessage={transformError(getError('firstName'))}
+        />
+      </Box>
+      <Box mb="1rem">
+        <FieldText
+          label="Last Name"
+          name="lastName"
+          onBlur={validateOnBlur(crab)}
+          onChange={validateOnChange(onChange, crab)}
+          value={crab.lastName}
+          validationMessage={transformError(getError('lastName'))}
+        />
+      </Box>
+      <Box mb="1rem">
+        <FieldCheckbox
+          label="Is this crab dancing?"
+          name="isDancing"
+          onBlur={validateOnBlur(crab)}
+          onChange={validateOnChange(onCheck, crab)}
+          checked={crab.isDancing}
+          validationMessage={transformError(getError('isDancing'))}
+        />
+      </Box>
+      <Button onClick={handleSubmit}>Submit</Button>
+    </>
+  )
+}
+```
+
+## Handling API validation errors
+
+De-Formed exposes a `setValidationState` function on the `ValidationObject` making API validations a snap. As long as the data matches the `ValidationState` type, simply pass the errors from the server directly to `setValidationState` and they will be automically updated on all relevant fields.
+
+```ts
+const { setValidationState, validateAll } = useCrabValidation()
+const handleSubmit = () => {
+  validateAll(crab) && submitData(crab).then(setValidationState)
+}
+```
+
+---
+
+## Understanding Your Validation Schema
+
+### Validation Schema
+
+To create a validation schema, create an object with properties that represent
+the data type you are trying to validate:
+
+#### Crab Type
+
+```ts
+// 🦀
+export type Crab = {
+  firstName: string
+  lastName: string
+  isDancing: boolean
+}
+```
+
+#### Crab Schema
+
+Each validation rule on the schema consists of a FieldValidation type with two attributes, an `error` and a `validation`:
+
+```ts
+{
+  error: 'This is an error message',
+  validation: (object) => boolean
+}
+```
+
+An error can also be a function that takes the form state and returns a string:
+
+```ts
+{
+  error: (object) => `${object.property} is invalid`,
+  validation: (object) => boolean
+}
+```
+
+These are then grouped inside an array for any properties you wish to define. In React, these will be implemented in a hook for easy re-use and testing. Angular follows the same pattern but minus the `use` hook naming convention and using the `Validation` factory function instead. Note: in order to compose validations together, the schema has to live in a function that other schemas can be wrapped inside of as a closure. This makes composing validations between frameworks very difficult, but doable with a little help from my friends if this is needed.
+
+```ts
+// React definition
+const useCrabValidation = () => {
+  return useValidation<Crab>({
+    firstName: [
+      {
+        error: 'First Name is required.',
+        validation: ({ firstName }) => firstName.length > 0,
+      },
+    ],
+    lastName: [
+      {
+        error: 'Last Name is required.',
+        validation: ({ lastName }) => firstName.length > 0,
+      },
+    ],
+    isDancing: [
+      {
+        error: 'This crab should always be dancing!',
+        validation: ({ isDancing }) => isDancing,
+      },
+    ],
+  })
+}
+// Node (Vanilla) definition
+const CrabValidation = () => {
+  return Validation<Crab>({
+    firstName: [
+      {
+        error: 'First Name is required.',
+        validation: ({ firstName }) => firstName.length > 0,
+      },
+    ],
+    lastName: [
+      {
+        error: 'Last Name is required.',
+        validation: ({ lastName }) => firstName.length > 0,
+      },
+    ],
+    isDancing: [
+      {
+        error: 'This crab should always be dancing!',
+        validation: ({ isDancing }) => isDancing,
+      },
+    ],
+  })
+}
+```
+
+Create additional validation rules by adding them to the array of the necessary property.
+
+```ts
+// CrabValidationSchema lastName property
+lastName: [
+  {
+    error: 'Last Name is required.',
+    validation: ({ lastName }) => firstName.length > 0
+  },
+  {
+    error: 'Last Name must be ross.',
+    validation: ({ firstName, lastName }) =>
+      firstName === 'Bob'
+        ? lastName === 'Ross'
+        : true
+  },
+],
+```
+
+Complex business requirements around validations can be moved to their own utility for additional unit-testing and readability to avoid inlining complex logic:
+
+```ts
+/**
+ * It has been brought to our attention that the following crabs apparently
+ * should never dance
+ */
+const crabsThatNeverDance = ({ firstName, lastName, isDancing }: Crab) => {
+  return ['Govenor Crabinator', 'Grumpy Crab', 'Crab Pepe'].every(
+    (name: string) => {
+      if (`${firstName} ${lastName}` === name) {
+        return isDancing === false
+      } else {
+        return true
+      }
+    }
+  )
+}
+```
+
+These can be directly applied to the schema provided they take an object of the annotated type:
+
+```ts
+// CrabValidationSchema isDancing property
+isDancing: [
+  {
+    error: 'This crab never dances. Please name a crab that can dance.',
+    validation: crabsThatNeverDance,
+  },
+]
+```
+
+### Important !!
+
+The type anotation here is for the data that will be the **_argument_** for your validation functions. It does not define the properties that can be added to the schema. There are two benefits to this:
+
+1. It allows for creating highly specialized validations that only run in very limited circumstances. For example, this is helpful is when the intersection of two or more validations require simultaneous evaluation but are not specifically tied to any singular field.
+2. It is resilient to types that might change only slightly (e.g. if a new flag is added, you don't have to modify your validations unless that flag affects how data is validated).
+3. It allows for polymorphic validation schemas.
+4. It reinforces the idea that you only have to create rules that matter.
+
+As a result, both of the following schemas are perfectly legal:
+
+```ts
+// your 99% use-case, where the schema is a partial of the type annotation
+const CrabValidationSchema = () => {
+  return useValidation<Crab>({
+    firstName: [
+      {
+        error: 'First Name is required.',
+        validation: ({ firstName }) => firstName.length > 0,
+      },
+    ],
+  })
+}
+// your 1% use-case, where the schema has properties that do not exist on the type annotation. Note: by default, deformed validates all properties on the schema, so if a validation on the schema should only run in specific circumstances you will need to use the optional parameter on `validateAll` and list the properties you want to run in order to ignore the properties that don't need to run. See API.md for more info.
+const CrabValidationSchema = () => {
+  return useValidation<Crab>({
+    preSubmitValidation: [
+      {
+        error: 'Your crab is does not meet minimum requirements.',
+        validation: crab => [crab.firstName, crab.isDancing].every(Boolean),
+      },
+    ],
+  })
+}
+```
+
+Polymorphic validations are suprisingly useful when a type is overloaded with optional properties that exist based on an additional context. Anytime objects can exist in various possible states with different properties that affect their validation requirements, we can avoid duplication by defining predicates to determine if a validation rule should be evaluated.
+
+```ts
+enum PET_TYPE_ENUM {
+  UNKNOWN = 0,
+  CAT = 1,
+  DOG = 2,
+  CRAB = 3,
+}
+interface Pet {
+  id: string
+  name: string
+  breed: string
+  petTypeId: PET_TYPE_ENUM
+  sleepingHabits?: string
+  favoriteChewToy?: string
+  isDancing?: boolean
+}
+interface Cat extends Pet {
+  sleepingHabits: string
+}
+interface Dog extends Pet {
+  favoriteChewToy: string
+}
+interface Crab extends Pet {
+  isDancing: boolean
+}
+
+const isCat: (p: Pet) => boolean = flow(
+  get('petTypeId'),
+  equals(PET_TYPE_ENUM.CAT)
+)
+const isDog: (p: Pet) => boolean = flow(
+  get('petTypeId'),
+  equals(PET_TYPE_ENUM.DOG)
+)
+const isCrab: (p: Pet) => boolean = flow(
+  get('petTypeId'),
+  equals(PET_TYPE_ENUM.CRAB)
+)
+
+const PetValidationSchema = () => {
+  return useValidation<Pet>({
+    favoriteChewToy: [
+      {
+        error: 'Favorite Chew Toy is required.',
+        validation: ifElse(
+          isDog,
+          flow(get('favoriteChewToy'), stringIsNotEmpty),
+          always(true)
+        ),
+      },
+    ],
+    sleepingHabits: [
+      {
+        error: 'Sleeping Habits is required.',
+        validation: ifElse(
+          isCat,
+          flow(get('sleepingHabits'), stringIsNotEmpty),
+          always(true)
+        ),
+      },
+    ],
+    isDancing: [
+      {
+        error: 'Crabs should always be dancing',
+        validation: ifElse(
+          isCrab,
+          flow(get('isDancing'), eq(true)),
+          always(true)
+        ),
+      },
+    ],
+  })
+}
+```
+
+---
+
+## Creating New Implementations
+
+De-Formed is built with a layer of abstraction that has no care in the world for how you wish to handle state management for validations. Each property of the `ValidationObject` comes with a constructor function that accepts three things:
+
+- State Getter
+- State Setter
+- Validation Schema
+
+These three pieces are encapsulated at run time allowing complete flexibility in how you wish to implement state. See `React.example.ts` and `Vanilla.example.ts` for examples of how to implement additional variations of De-Formed that still adheres to the same API and expected behaviors.
+
+---
+
+## Customizing Validation Behavior
+
+`validateOnBlur` and `validateOnChange` are syntactic-sugar that automagically wraps the name of the event and passes it to `validate` (in the case of a blur event) and `validateIfTrue` (in the case of a change event). This creates a default behavior that errors will only be shown once a user has completed entering data on a field and moved on to the next, however errors will be immediately removed once validations are passing for the field. If it is necessary to customize this behavior, simply build what you need with the exposed API. Enough is exposed to create any kind of behavior desired.
