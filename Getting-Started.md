@@ -2,7 +2,7 @@
   <img src="https://user-images.githubusercontent.com/35798153/157611790-96f35e8b-ee4f-44e4-b3c9-1864900a02f2.png" />
 </p>
 
-# Getting Started with @De-Formed Validations
+# Guided Walkthrough
 
 ## What is De-Formed?
 
