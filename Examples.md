@@ -82,16 +82,6 @@ Nesting is not uncommon when handling dynamic forms where a user can add as many
 
 Nested Phone Validation Schema
 ```tsx
-import { useValidation } from 'de-formed-validations';
-import { replace } from 'ramda';
-import { Phone } from 'types/phone.type';
-import { compose } from 'utilities/general.utils';
-import {
-  isLength,
-  stringIsNumbers,
-} from 'utilities/validation.utils';
-
-// PhoneValidation :: () -> ValidationObject<Phone>
 export const PhoneValidation = () => {
   return useValidation<Phone>({
     number: [
@@ -119,12 +109,6 @@ export const PhoneValidation = () => {
 ```
 Nested Pet Validation Schema
 ```tsx
-import { useValidation } from 'de-formed-validations';
-import { Pet } from 'types/pet.type';
-import { isCat, isDog } from 'utilities/pet.utils';
-import { matchString } from 'utilities/validation.utils';
-
-// PetValidation :: () -> ValidationObject<Pet>
 export const PetValidation = () => {
   return useValidation<Pet>({
     name: [
@@ -171,20 +155,6 @@ export const PetValidation = () => {
 ```
 Contact Validation:
 ```tsx
-import { useValidation } from 'de-formed-validations';
-import { map } from 'ramda';
-import { Contact } from 'types/contact.type';
-import { Pet } from 'types/pet.type';
-import { all, compose } from 'utilities/general.utils';
-import {
-  containsNoNumbers,
-  emailIsValid,
-  stringIsLessThan,
-} from 'utilities/validation.utils';
-import { PetValidation } from './pet.validation';
-import { PhoneValidation } from './phone.validation';
-
-// ContactValidation :: () -> ValidationObject<Contact>
 export const ContactValidation = () => {
   const { validateAll: validatePhone } = PhoneValidation();
   const { validateAll: validatePet } = PetValidation();
