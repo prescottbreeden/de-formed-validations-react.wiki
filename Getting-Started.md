@@ -158,7 +158,7 @@ An error can also be a function that takes the form state and returns a string:
 }
 ```
 
-These are then grouped inside an array for any properties you wish to define. In React, these will be implemented in a hook for easy re-use and testing. Angular follows the same pattern but minus the `use` hook naming convention and using the `Validation` factory function instead. Note: in order to compose validations together, the schema has to live in a function that other schemas can be wrapped inside of as a closure. This makes composing validations between frameworks very difficult, but doable with a little help from my friends if this is needed.
+These are then grouped inside an array for any properties you wish to define. In React, these will be implemented in a hook for easy re-use and testing. Angular follows the same pattern but minus the `use` hook naming convention and using the `Validation` factory function instead. Note: in order to compose validations together, the schema has to live in a function that other schemas can be wrapped inside of as a closure. This makes composing validations between frameworks very difficult, but doable with a little help from our friends if this is needed. Projects using multiple frameworks is rare and so this was not considered an a-priori in design.
 
 ```ts
 // React definition
