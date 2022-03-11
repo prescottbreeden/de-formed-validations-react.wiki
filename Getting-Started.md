@@ -394,18 +394,6 @@ const PetValidationSchema = () => {
 
 ---
 
-## Creating New Implementations
-
-De-Formed is built with a layer of abstraction that has no care in the world for how you wish to handle state management for validations. Each property of the `ValidationObject` comes with a constructor function that accepts three things:
-
-- State Getter
-- State Setter
-- Validation Schema
-
-These three pieces are encapsulated at run time allowing complete flexibility in how you wish to implement state. See `React.example.ts` and `Vanilla.example.ts` for examples of how to implement additional variations of De-Formed that still adheres to the same API and expected behaviors.
-
----
-
 ## Asynchronous Validations
 
 De-Formed does not support asynchronous validations for the following reasons:
@@ -425,6 +413,18 @@ By the time all of these concerns are addressed, there would be no remaining enc
 Ultimately, if the asynchronous validation is simple, it can easily be implemented in a `useEffect` and if it is complex, it probably would require being implemented in a `useEffect` regardless.  
 
 However, with that said, if your application would benefit from an asynchronous validation abstraction, De-Formed is completely open for extension. Grab the constructor functions from `@De-Formed/base` that accompanies this package and modify the React implementation to meet the needs of your application.
+
+---
+
+## Creating New Implementations
+
+De-Formed is built with a layer of abstraction that has no care in the world for how you wish to handle state management for validations. Each property of the `ValidationObject` comes with a constructor function that accepts three things:
+
+- State Getter
+- State Setter
+- Validation Schema
+
+These three pieces are encapsulated at run time allowing complete flexibility in how you wish to implement state. See `React.example.ts` and `Vanilla.example.ts` for examples of how to implement additional variations of De-Formed that still adheres to the same API and expected behaviors.
 
 ---
 
