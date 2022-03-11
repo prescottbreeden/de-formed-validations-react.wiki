@@ -67,7 +67,7 @@ export const Example: FC = () => {
 
 ***
 
-Nested Forms
+## Nested Forms
 
 Nesting is not uncommon when handling dynamic forms where a user can add as many inputs as they need. Here is a [code sandbox](https://codesandbox.io/s/pedantic-pond-neb7q) with multiple nested forms but the basic idea is sketched out below.
 
