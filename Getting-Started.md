@@ -11,7 +11,20 @@ De-Formed validations is a lightweight library\*\* for building composable valid
 \*\* it's just a reducer with a couple built-in functions.
 
 ---
+## General Architecture
 
+### Data flow with De-Formed bound directly to DOM event
+![De-Formed bound to DOM](https://user-images.githubusercontent.com/35798153/157821010-22eb308f-9d5a-4ef2-99db-ac7aadb73542.jpg)
+Binding De-Formed directly to DOM events is the simplest implementation and handle the vast majority of form requirements. With this implementation, a form could be completed and functioning and validations added without changing a single line of your form logic.
+
+### Data flow with De-Formed being managed by component event handlers
+![De-Formed implemented with component logic](https://user-images.githubusercontent.com/35798153/157821040-3d3ee36c-d8ac-4bee-9b7f-260c3bc53d47.jpg)
+Controlling De-Formed from component logic is more hands-on but affords the greatest amount of customization. Should you need to customize the UX on your error messaging with more precision (such as with co-dependent validations -- validations which examine multiple input fields simultaneously) then you will need to define custom handlers and control De-Formed with an event-driven approach.
+
+### Why it is called "De-Formed"
+You will notice that everything sits on top of the form in both diagrams. With de-formed, the implementation of the form itself is decoupled from the implementation of the event behavior that drive the validations. You choose what events you need to handle and what behavior is desirable, there is very little under-the-hood magic happening. The philosophy for this is simple, forms are a primary means for a user to interact with the domain of a web app, which means that forms and the data they collect are an integral part of the business domain. Such importance requires on-demand customization which is the entire point of a web framework -- to build user interfaces.
+
+---
 ## Validation Schema and DOM Bindings
 
 De-Formed has two pieces to manage: the `Validation Schema` and the `DOM Bindings`.
