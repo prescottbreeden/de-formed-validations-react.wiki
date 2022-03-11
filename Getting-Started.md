@@ -120,17 +120,6 @@ export const CrabForm: React.FC<CrabFormProps> = ({ crab, onChange }) => {
 }
 ```
 
-## Handling API validation errors
-
-De-Formed exposes a `setValidationState` function on the `ValidationObject` making API validations a snap. As long as the data matches the `ValidationState` type, simply pass the errors from the server directly to `setValidationState` and they will be automically updated on all relevant fields.
-
-```ts
-const { setValidationState, validateAll } = useCrabValidation()
-const handleSubmit = () => {
-  validateAll(crab) && submitData(crab).then(setValidationState)
-}
-```
-
 ---
 
 ## Understanding Your Validation Schema
@@ -171,58 +160,7 @@ An error can also be a function that takes the form state and returns a string:
 }
 ```
 
-These are then grouped inside an array for any properties you wish to define. In React, these will be implemented in a hook for easy re-use and testing. Angular follows the same pattern but minus the `use` hook naming convention and using the `Validation` factory function instead. Note: in order to compose validations together, the schema has to live in a function that other schemas can be wrapped inside of as a closure. This makes composing validations between frameworks very difficult, but doable with a little help from our friends if this is needed. Projects using multiple frameworks is rare and so this was not considered an a-priori in design.
-
-```ts
-// React definition
-const useCrabValidation = () => {
-  return useValidation<Crab>({
-    firstName: [
-      {
-        error: 'First Name is required.',
-        validation: ({ firstName }) => firstName.length > 0,
-      },
-    ],
-    lastName: [
-      {
-        error: 'Last Name is required.',
-        validation: ({ lastName }) => firstName.length > 0,
-      },
-    ],
-    isDancing: [
-      {
-        error: 'This crab should always be dancing!',
-        validation: ({ isDancing }) => isDancing,
-      },
-    ],
-  })
-}
-// Node (Vanilla) definition
-const CrabValidation = () => {
-  return Validation<Crab>({
-    firstName: [
-      {
-        error: 'First Name is required.',
-        validation: ({ firstName }) => firstName.length > 0,
-      },
-    ],
-    lastName: [
-      {
-        error: 'Last Name is required.',
-        validation: ({ lastName }) => firstName.length > 0,
-      },
-    ],
-    isDancing: [
-      {
-        error: 'This crab should always be dancing!',
-        validation: ({ isDancing }) => isDancing,
-      },
-    ],
-  })
-}
-```
-
-Create additional validation rules by adding them to the array of the necessary property.
+These are then grouped inside an array for any properties you wish to define. In React, these will be implemented in a hook for easy re-use and testing. 
 
 ```ts
 // CrabValidationSchema lastName property
@@ -241,7 +179,7 @@ lastName: [
 ],
 ```
 
-Complex business requirements around validations can be moved to their own utility for additional unit-testing and readability to avoid inlining complex logic:
+Complex business requirements around validations can be moved to their own utility for additional unit-testing and readability to avoid in-lining complex logic:
 
 ```ts
 /**
@@ -314,6 +252,20 @@ const CrabValidationSchema = () => {
   })
 }
 ```
+---
+## To `validate` or `validateIfTrue`... that is the question
+De-Formed does not have any concept of a touched field since validations are driven by events. Whenever a user is entering data, our goal should be to actively try to remove as many possible errors as quickly as possible. To achieve this, `validateIfTrue` will run the validations for a field but only update the validation state on a passing validation. The same behavior can be achieved for the schema in part or whole with `validateAllIfTrue`.
+
+Because errors are punishing and people are sensitive beings, our goal should be to show errors only when a user has finished modifying a field. To show errors, `validate` will run the validations for a field and update the validation state with all passing and failing errors. Ideally we should use this behavior on blur events as it is the only way to know for sure that a user is done entering data on a field. The same behavior can be achieved for the schema in part of whole with `validateAll`.
+
+De-Formed can evaluate and generate new validation states at almost 1 million reductions per second, so unless your users are computers there should be no performance issues validating user events around noisy inputs (e.g. textarea fields). 
+
+### TLDR
+- use `validate` and `validateAll` when you want to show errors
+- use `validateIfTrue` and `validateAllIfTrue` when you want to remove errors
+
+---
+## Polymorphic Validations
 
 Polymorphic validations are suprisingly useful when a type is overloaded with optional properties that exist based on an additional context. Anytime objects can exist in various possible states with different properties that affect their validation requirements, we can avoid duplication by defining predicates to determine if a validation rule should be evaluated.
 
@@ -389,6 +341,17 @@ const PetValidationSchema = () => {
       },
     ],
   })
+}
+```
+---
+## Handling API validation errors
+
+De-Formed exposes a `setValidationState` function on the `ValidationObject` making API validations a snap. As long as the data matches the `ValidationState` type, simply pass the errors from the server directly to `setValidationState` and they will be automically updated on all relevant fields.
+
+```ts
+const { setValidationState, validateAll } = useCrabValidation()
+const handleSubmit = () => {
+  validateAll(crab) && submitData(crab).then(setValidationState)
 }
 ```
 
