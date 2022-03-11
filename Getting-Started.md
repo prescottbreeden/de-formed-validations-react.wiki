@@ -283,7 +283,13 @@ const CrabValidationSchema = () => {
     ],
   })
 }
-// your 1% use-case, where the schema has properties that do not exist on the type annotation. Note: by default, deformed validates all properties on the schema, so if a validation on the schema should only run in specific circumstances you will need to use the optional parameter on `validateAll` and list the properties you want to run in order to ignore the properties that don't need to run. See API.md for more info.
+
+// your 1% use-case, where the schema has properties that do not exist on the type annotation. 
+// Note: by default, deformed validates all properties on the schema, so if a validation on the 
+// schema should only run in specific circumstances you will need to use the optional parameter 
+// on `validateAll` and list the properties you want to run in order to ignore the properties 
+// that don't need to run. Visit the documentation for more details.
+
 const CrabValidationSchema = () => {
   return useValidation<Crab>({
     preSubmitValidation: [
