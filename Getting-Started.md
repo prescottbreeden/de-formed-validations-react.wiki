@@ -78,7 +78,7 @@ export const CrabForm: React.FC<CrabFormProps> = ({ crab, onChange }) => {
           onBlur={validateOnBlur(crab)}
           onChange={validateOnChange(onChange, crab)}
           value={crab.firstName}
-          validationMessage={transformError(getError('firstName'))}
+          validationMessage={getError('firstName')}
         />
       </Box>
       <Box mb="1rem">
@@ -88,7 +88,7 @@ export const CrabForm: React.FC<CrabFormProps> = ({ crab, onChange }) => {
           onBlur={validateOnBlur(crab)}
           onChange={validateOnChange(onChange, crab)}
           value={crab.lastName}
-          validationMessage={transformError(getError('lastName'))}
+          validationMessage={getError('lastName')}
         />
       </Box>
       <Box mb="1rem">
@@ -98,7 +98,7 @@ export const CrabForm: React.FC<CrabFormProps> = ({ crab, onChange }) => {
           onBlur={validateOnBlur(crab)}
           onChange={validateOnChange(onCheck, crab)}
           checked={crab.isDancing}
-          validationMessage={transformError(getError('isDancing'))}
+          validationMessage={getError('isDancing')}
         />
       </Box>
       <Button onClick={handleSubmit}>Submit</Button>
