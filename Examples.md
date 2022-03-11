@@ -1,25 +1,18 @@
-Examples
+# Examples
 
-Basic Usage
-Codependent Validations
-Nested Validations
-Dynamic Validations
-Composable Forms
+- Co-dependent Validations
+- Nested Validations
 
 ***
 
-Codependent Validation
+## Co-dependent Validation
 
-There are times when two or more fields on a form are inextricably linked to one another, but generating separate validation messages could lead to confusion. For example, say you have a validation that is dependent on another field that stipulates _if_ "Back to the Future" is selected from a list, _then_ the only valid rating is 10/10. In this situation, a user could select a rating first, then select the movie, and the validation wouldn't trigger until after the form submission. For a small form this might be an accepted cost, but if it is a long form, it would be nice to let the user know right away that they have entered an invalid state.
+There are times when two or more fields on a form are inextricably linked to one another, but generating separate validation messages could lead to confusion. For example, say you have a validation that is dependent on another field that stipulates _if_ "Back to the Future" is selected from a list, _then_ the only valid rating is 10/10. In this situation, a user could select a rating first, then select the movie, and the validation wouldn't trigger until after the form submission. For a small form this might be an accepted cost, but if it is a long form, it would be nice to let the user know right away that they have reached an invalid state.
 
-Codependent Validation is easily accomplished by creating a function that stipulates which properties of the schema should execute with validateAll. See "validateTogether" below:
+Co-dependent Validation is easily accomplished by creating a function that stipulates which properties of the schema should execute with validateAll. See "validateTogether" below. Note that this code will aggressively display errors to a user, most instances you probably want to validateAllIfTrue for a co-dependent onChange event and only try to remove errors until they try to move beyond the field.
 
 ```tsx
-import React, { useState, FC } from 'react';
-import { Dog } from '...';
-import { DogValidation } from '...';
-
-export const Example2: FC = () => {
+export const Example: FC = () => {
 
   const [state, setState] = useState<Dog>({
     name: '',
