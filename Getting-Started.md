@@ -433,13 +433,13 @@ export const SignupForm: React.FC<FormProps> = ({ onChange, user }) => {
 
   const handleEmailBlur = (event: any) => {
     const updatedData = { ...user, ...eventNameValue(event) };
-    // always validate the email on blur but only check for duplicate email if
-    // the validation is passing
     validate('email', updatedData) && checkDatabaseForEmail();
   };
 
   const handleSubmit = () => {
-    if (validateAll(user) && !duplicateUser) {
+    if (duplicateUser) {
+      // short circuit attempt to validate data
+    } else if (validateAll(user)) {
       // validations passed, do submit stuff
     } else {
       // validations failed, do oopsy stuff
