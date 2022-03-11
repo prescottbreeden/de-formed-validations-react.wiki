@@ -498,3 +498,95 @@ These three pieces are encapsulated at run time allowing complete flexibility in
 ## Customizing Validation Behavior
 
 `validateOnBlur` and `validateOnChange` are syntactic-sugar that automagically wraps the name of the event and passes it to `validate` (in the case of a blur event) and `validateIfTrue` (in the case of a change event). This creates a default behavior that errors will only be shown once a user has completed entering data on a field and moved on to the next, however errors will be immediately removed once validations are passing for the field. If it is necessary to customize this behavior, simply build what you need with the exposed API. Enough is exposed to create any kind of behavior desired.
+
+--- 
+
+## DRY it up
+
+The devil is in the repetition, and removing repetition is an important mindset for any codebase. There are two primary strategies that you can leverage to apply the same principle to your schema generation. If we look at the following schema, we might decide this is too much repetition for our liking:
+
+```tsx
+export const useUserValidation = () => {
+  return useValidation<User>({
+    firstName: [
+      {
+        error: 'First name is required',
+        validation: ({ firstName }) => firstName.trim().length > 0,
+      },
+    ],
+    lastName: [
+      {
+        error: 'Last name is required',
+        validation: ({ lastName }) => lastName.trim().length > 0,
+      },
+    ],
+  })
+}
+```
+
+### Move common validations to their own utilities
+
+When we find ourselves reusing the same validation logic, it is a good idea to start generating common validation functions that suit your domain.
+
+```tsx
+// validation utils file
+export const stringIsNotEmpty = (value: string) => value.trim().length > 0
+
+// back in our schema definition
+export const useUserValidation = () => {
+  return useValidation<User>({
+    firstName: [
+      {
+        error: 'First name is required',
+        validation: ({ firstName }) => stringIsNotEmpty(firstName),
+      },
+    ],
+    lastName: [
+      {
+        error: 'Last name is required',
+        validation: ({ lastName }) => stringIsNotEmpty(lastName),
+      },
+    ],
+  })
+}
+```
+If you're into functional programming, go ham!
+```tsx
+export const useUserValidation = () => {
+  return useValidation<User>({
+    firstName: [
+      {
+        error: 'First name is required',
+        validation: pipe(get('firstName'), stringIsNotEmpty),
+      },
+    ],
+    lastName: [
+      {
+        error: 'Last name is required',
+        validation: pipe(get('lastName'), stringIsNotEmpty),
+      },
+    ],
+  })
+}
+```
+### Create a ValidationProps factory function
+
+We might look at this and think it's still too much repetition for our liking, so let's take it a step further and create a `ValidationProps` factory:
+
+```tsx
+// in a utils file (note: types import from @de-formed/base)
+const stringRequiredValidation = <T>(property: string): ValidationProps<T> => ({
+  error: `${titleCase(property)} is required`,
+  validation: pipe(get(property), stringIsNotEmpty),
+})
+
+// back in our schema
+export const useUserValidation = () => {
+  return useValidation<User>({
+    firstName: [stringRequiredValidation('firstName')],
+    lastName: [stringRequiredValidation('lastName')],
+  })
+}
+```
+
+You would need to decide for yourself how you want `titleCase` to behave; the take-away here is that since there is no magic happening under the hood, you can customize your implementation however suits your preference. There was a lot of deliberation about how much De-Formed should offer out of the box and ultimately it makes the most sense to let more advanced developers create their own abstractions that suit the domain of their application.
