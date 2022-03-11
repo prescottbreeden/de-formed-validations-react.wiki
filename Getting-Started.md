@@ -390,10 +390,16 @@ export const SignupForm: React.FC<FormProps> = ({ onChange, user }) => {
 
   const [duplicateUser, setDuplicateUser] = React.useState<boolean>(false);
 
+  const mounted = React.useRef<boolean>(true);
+
+  React.useEffect(() => {
+    () => mounted.current = false
+  }, [])
+
   const checkDatabaseForEmail = () =>
     query(user.email)
-      .then(setDuplicateUser)
-      .catch(() => undefined /* handle error */);
+      .then((bool: boolean) => mounted.current && setDuplicateUser(bool)) 
+      .catch(() => undefined); // handle error
 
   const handleEmailBlur = (event: React.ChangeEvent<HTMLInputElement>) => {
     const updatedData = { ...user, ...eventNameValue(event) };
