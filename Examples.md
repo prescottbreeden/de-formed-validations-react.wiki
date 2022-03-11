@@ -101,17 +101,11 @@ export const PhoneValidation = () => {
       },
       {
         errorMessage: 'Can only have digits.',
-        validation: ({ number }) => compose(
-          stringIsNumbers,
-          replace(/[-.() ]/g, '')
-        )(number),
+        validation: ({ number }) => stringIsNumbers(number.replace(/[-.() ]/g, ''))
       },
       {
         errorMessage: 'Must be 10 digits.',
-        validation: ({ number }) => compose(
-          isLength(10),
-          replace(/[-.() ]/g, '')
-        )(number),
+        validation: ({ number }) => number.replace(/[-.() ]/g, '').length === 10
       },
     ],
     description: [
@@ -226,22 +220,19 @@ export const ContactValidation = () => {
     phones: [
       {
         errorMessage: 'Not all phones provided are valid.',
-        validation: ({ phones }) => compose(
-          all,
-          map(validatePhone)
-        )(phones),
+        validation: ({ phones }) => phones.map(validatePhone).every(Boolean)
       },
     ],
     dog: [
       {
         errorMessage: 'Must be a valid dog.',
-        validation: (pet: Pet) => validatePet(pet),
+        validation: validatePet,
       },
     ],
     cat: [
       {
         errorMessage: 'Must be a valid cat.',
-        validation: (pet: Pet) => validatePet(pet),
+        validation: validatePet,
       },
     ],
   });
