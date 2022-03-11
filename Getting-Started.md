@@ -431,7 +431,7 @@ export const SignupForm: React.FC<FormProps> = ({ onChange, user }) => {
       .then(setDuplicateUser)
       .catch(() => undefined /* handle error */);
 
-  const handleEmailBlur = (event: any) => {
+  const handleEmailBlur = (event: React.ChangeEvent<HTMLInputElement>) => {
     const updatedData = { ...user, ...eventNameValue(event) };
     validate('email', updatedData) && checkDatabaseForEmail();
   };
