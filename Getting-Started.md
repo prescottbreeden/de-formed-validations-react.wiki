@@ -406,6 +406,28 @@ These three pieces are encapsulated at run time allowing complete flexibility in
 
 ---
 
+## Asynchronous Validations
+
+De-Formed does not support asynchronous validations for the following reasons:
+
+1. Asynchronous validations are only required if the potential lack of integrity of a form will impede a user from continuing to interact and supply additional information on the form. These circumstances are rare and far too important to abstract behind the scenes and should exist as their own `useEffect`.
+2. There are too many moving parts to anticipate the requirements of an asynchronous validation without significant overhead that will poorly abstract the problem without becoming a leaky mess. Such moving parts include, but are not limited to: 
+    1. handling loading states
+    2. handling API errors and integrating them with an application's preferred strategy of displaying errors to a user
+    3. potential a11y issues that lower the consistency of application error handling around API requests
+    4. properly handling debouncing and being able to customize debouncing since inputs can have a high degree of variance in the number of events they produce (e.g. a checkbox field vs a textarea field vs a select box being used with keyboard controls)
+3. Asynchronous validations open the door to causing validation operations to be potentially blocking. 
+4. Asynchronous validations remove the ability to unit-test validation schemas unless they are mocked, however, the data being mocked will be assumed based on the behavior of the API, thus making tests brittle against changes in API logic that does the actual validation. 
+5. All forms already have asynchronous validations with the submit button.
+
+By the time all of these concerns are addressed, there would be no remaining encapsulation of the functionality of the library. All of these issues are seen throughout existing form libraries that offer asynchronous validations which are riddled with open issues, bugs, and often implemented at the expense of the UX. You will be hard pressed to find an average user who leapt with joy that an error was delivered to them faster, before they hit submit, while they were still working on filling out their data in a form, however it is not hard to find a user who leaps with joy when a form auto-saves their progress. It is easy to forget who we are programming for. 
+
+Ultimately, if the asynchronous validation is simple, it can easily be implemented in a `useEffect` and if it is complex, it probably would require being implemented in a `useEffect` regardless.  
+
+However, with that said, if your application would benefit from an asynchronous validation abstraction, De-Formed is completely open for extension. Grab the constructor functions from `@De-Formed/base` that accompanies this package and modify the React implementation to meet the needs of your application.
+
+---
+
 ## Customizing Validation Behavior
 
 `validateOnBlur` and `validateOnChange` are syntactic-sugar that automagically wraps the name of the event and passes it to `validate` (in the case of a blur event) and `validateIfTrue` (in the case of a change event). This creates a default behavior that errors will only be shown once a user has completed entering data on a field and moved on to the next, however errors will be immediately removed once validations are passing for the field. If it is necessary to customize this behavior, simply build what you need with the exposed API. Enough is exposed to create any kind of behavior desired.
