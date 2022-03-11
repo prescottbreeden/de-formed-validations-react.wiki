@@ -490,7 +490,7 @@ De-Formed is built with a layer of abstraction that has no care in the world for
 - State Setter
 - Validation Schema
 
-These three pieces are encapsulated at run time allowing complete flexibility in how you wish to implement state. See `React.example.ts` and `Vanilla.example.ts` for examples of how to implement additional variations of De-Formed that still adheres to the same API and expected behaviors.
+These three pieces are encapsulated at run time allowing complete flexibility in how you wish to implement state.
 
 ---
 
