@@ -412,7 +412,7 @@ By the time all of these concerns are addressed, there would be no remaining enc
 
 Ultimately, if the asynchronous validation is simple, it can easily be implemented in a `useEffect` and if it is complex, it probably would require being implemented in a `useEffect` regardless.  
 
-However, with that said, if your application would benefit from an asynchronous validation abstraction, De-Formed is completely open for extension. Grab the constructor functions from `@De-Formed/base` that accompanies this package and modify the React implementation to meet the needs of your application.
+However, with that said, if your application would benefit from an asynchronous validation abstraction, De-Formed is completely open for extension. Grab the constructor functions from `@De-Formed/base` that accompanies this package and modify the React implementation to meet the needs of your application as it is much easier to tackle the listed hurdles for a single application than it is for any potential application.
 
 ---
 
