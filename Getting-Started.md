@@ -398,7 +398,7 @@ const PetValidationSchema = () => {
 
 De-Formed does not support asynchronous validations for the following reasons:
 
-1. Asynchronous validations are only required if the potential lack of integrity of a form will impede a user from continuing to interact and supply additional information on the form. These circumstances are rare and far too important to abstract behind the scenes and should exist as their own `useEffect`.
+1. Asynchronous validations are only required if the potential lack of integrity of a form will impede a user from continuing to interact and supply additional information on the form. These circumstances are rare and far too important to abstract behind the scenes where potential errors might become more difficult to debug.
 2. There are too many moving parts to anticipate the requirements of an asynchronous validation without significant overhead that will poorly abstract the problem without becoming a leaky mess. Such moving parts include, but are not limited to: 
     1. handling loading states
     2. handling API errors and integrating them with an application's preferred strategy of displaying errors to a user
