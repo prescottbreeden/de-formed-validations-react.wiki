@@ -1,5 +1,3 @@
-# Examples
-
 - Co-dependent Validations
 - Nested Validations
 
