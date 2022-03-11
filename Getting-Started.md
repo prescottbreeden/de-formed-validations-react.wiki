@@ -318,6 +318,7 @@ const CrabValidationSchema = () => {
 Polymorphic validations are suprisingly useful when a type is overloaded with optional properties that exist based on an additional context. Anytime objects can exist in various possible states with different properties that affect their validation requirements, we can avoid duplication by defining predicates to determine if a validation rule should be evaluated.
 
 ```ts
+// types
 enum PET_TYPE_ENUM {
   UNKNOWN = 0,
   CAT = 1,
@@ -325,9 +326,6 @@ enum PET_TYPE_ENUM {
   CRAB = 3,
 }
 interface Pet {
-  id: string
-  name: string
-  breed: string
   petTypeId: PET_TYPE_ENUM
   sleepingHabits?: string
   favoriteChewToy?: string
@@ -343,6 +341,7 @@ interface Crab extends Pet {
   isDancing: boolean
 }
 
+// predicates
 const isCat: (p: Pet) => boolean = flow(
   get('petTypeId'),
   equals(PET_TYPE_ENUM.CAT)
@@ -356,6 +355,7 @@ const isCrab: (p: Pet) => boolean = flow(
   equals(PET_TYPE_ENUM.CRAB)
 )
 
+// schema
 const PetValidationSchema = () => {
   return useValidation<Pet>({
     favoriteChewToy: [
