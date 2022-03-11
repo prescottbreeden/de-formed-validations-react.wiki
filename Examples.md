@@ -71,7 +71,7 @@ export const Example: FC = () => {
 
 Nesting is not uncommon when handling dynamic forms where a user can add as many inputs as they need. Here is a [code sandbox](https://codesandbox.io/s/pedantic-pond-neb7q) with multiple nested forms but the basic idea is sketched out below.
 
-Nested Phone Validation Schema
+Phone Validation Schema
 ```tsx
 export const PhoneValidation = () => {
   return useValidation<Phone>({
@@ -98,7 +98,7 @@ export const PhoneValidation = () => {
   });
 };
 ```
-Nested Pet Validation Schema
+Pet Validation Schema
 ```tsx
 export const PetValidation = () => {
   return useValidation<Pet>({
@@ -144,7 +144,7 @@ export const PetValidation = () => {
   });
 };
 ```
-Contact Validation:
+Contact Validation with Nested Phone and Pet Schemas
 ```tsx
 export const ContactValidation = () => {
   const { validateAll: validatePhone } = PhoneValidation();
