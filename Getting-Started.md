@@ -60,7 +60,6 @@ const CrabValidationSchema = () => {
 
 ```tsx
 import { useCrabValidation } from '...'
-import { transformError } from '@looker/validation'
 
 export const CrabForm: React.FC<CrabFormProps> = ({ crab, onChange }) => {
   // extract what you need out of the validation hook
