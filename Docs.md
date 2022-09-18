@@ -57,6 +57,17 @@ export const PersonValidation = () => useValidation<Person>({
 ### getAllErrors
 Get an array of all errors stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getAllErrors will return an array.
 
+#### Example:
+```tsx
+import { PersonValidation } from '...';
+const { getAllErrors } = PersonValidation();
+
+validate('age', { age: 70 });
+```
+```tsx
+const errors = getAllErrors('age');
+// errors --> ['Cannot be a boomer].'
+```
 ***
 
 ### getError
@@ -106,6 +117,22 @@ const { isValid } = PersonValidation();
 ### setValidationState
 A function that will set on object on the validation state.  Useful for situations where you need to render errors from an API or if you need to manually set the validation state to a particular state.
 
+#### Example:
+```tsx
+const { getError, setValidationState } = PersonValidation();
+setValidationState({
+  name: {
+    isValid: false,
+    errors: ['must be bob ross'],
+  },
+  age: {
+    isValid: true,
+    errors: [],
+  },
+})
+const error = getError('name')
+// error -> 'must be bob ross'
+```
 ***
 
 ### resetValidationState
