@@ -54,6 +54,39 @@ export const PersonValidation = () => useValidation<Person>({
 ```
 ***
 
+### validationSchema
+The validationSchema defines the properties you wish to define for your validations. In most use cases, the properties on your schema will reflect the properties of the type you wish to validate. Additional properties can be defined on the schema that are unknown to the type. Adding a property on the Person validationSchema called `canSave` is valid even if `canSave` is not a known property of a Person type. The purpose behind this is to handle complex edge cases or instances when you want to provide validations for a user but you still want to allow them to save forms that are in progress with invalid or incomplete data. This provides better cohesion for your code by allowing you to define any validation requirements you need and simply calling which ones are important in the flow of your component.
+
+Typically, it makes the most sense to pass the schema directly as the argument to [useValidation](#useValidation); however, there may be instances where defining the schema as a separate object is useful, such as when validating recursive types.
+
+#### Example:
+```tsx
+const validationSchema: ValidationSchema<Person> = {
+  name: [
+    {
+      error: 'Name is required.',
+      validation: (person) => person.name.length > 0,
+    },
+    {
+      error: 'Must only contain letters.',
+      validation: (person) => /^[a-zA-Z]+$/.test(person.name);,
+    },
+  ],
+  age: [
+    {
+      error: 'Cannot be boomer.',
+      validation: (person) => person.age < 60,
+    },   
+  ],
+  pets: [
+    {
+      error: 'Must have at least 1 pet.',
+      validation: (person) => person.pets.length > 0,
+    },   
+  ],
+}
+```
+
 ### getAllErrors
 Get an array of all errors stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getAllErrors will return an array. Order of errors on a property on the validationState are ranked by the order in which validations are defined in the [validationSchema](#validationSchema).
 
