@@ -204,7 +204,7 @@ export const ContactValidation = () => {
 
 ## Recursive Schemas
 
-Handling validations for recursive types is a less common edge case but certainly one that when the need arises can be a huge source of bugs and frustration to create homegrown solutions. Here is a code sandbox detailing our recommended approach [code sandbox](https://codesandbox.io/p/github/prescottbreeden/StateDebugger/inspiring-mcclintock) for dealing with a recursive types.
+Handling validations for recursive types is a less common edge case but certainly one that when the need arises can be a huge source of bugs and frustration to create homegrown solutions. Here is a code sandbox detailing our recommended approach [code sandbox](https://codesandbox.io/p/github/prescottbreeden/StateDebugger/inspiring-mcclintock) for dealing with a recursive types. Note: the sandbox was initially developed to showcase a dev tool called "StateDebugger" which allowed for easily viewing, copying and inserting state data into react apps so feel free to take advantage of it to help understand the examples.
 
 ***
 
@@ -212,4 +212,4 @@ Handling validations for recursive types is a less common edge case but certainl
 
 Composing forms and validations is a terrific approach to simplifying complex data and form logic that contains nested data types or forms that can exist in multiple slightly varying contexts. For instance you could have a user type with a form, but also an admin type with a form that extends the user type. Instead of duplicating the validations for a user, you can instead concatenate the user schema with the an admin schema and re-use the user form within the admin form. This might seem a little complex at first but it's quite simple if you're comfortable with function composition. The bigger trick is figuring out how to display the API errors when forms have no knowledge of who their parent components are.
 
-Here is a code sandbox detailing our recommended approach [code sandbox](https://codesandbox.io/p/github/prescottbreeden/StateDebugger/inspiring-mcclintock) for handling API errors with form composition.
+Here is a code sandbox detailing our recommended approach [code sandbox](https://codesandbox.io/p/github/prescottbreeden/StateDebugger/inspiring-mcclintock) for handling API errors with form composition. Note: the sandbox was initially developed to showcase a dev tool called "StateDebugger" which allowed for easily viewing, copying and inserting state data into react apps so feel free to take advantage of it to help understand the examples.
