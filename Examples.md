@@ -1,4 +1,4 @@
-- Simple Validation
+- Binding Validations to a Form
 - Conditional Validation
 - Co-dependent Validation
 - Nested Validation Schemas
@@ -6,9 +6,11 @@
 
 ***
 
-## Simple Form Validation
+## Binding Validations to a Form
+De-Formed binds on top of your existing form and state flow. Adding validations to an existing form is very straightforward.
 
 ```tsx
+import React from 'react';
 import { useValidation } from '@de-formed/react-validations';
 
 const usePersonValidation = () => {
@@ -16,7 +18,7 @@ const usePersonValidation = () => {
     name: [
       {
         error: 'Name is required.',
-        validation: ({ name }) => firstName.length > 0,
+        validation: ({ name }) => name.length > 0,
       }
     ],
   });
@@ -41,7 +43,34 @@ const PersonForm = ({ person, onChange }) => {
   );
 };
 ```
+***
 
+## Conditional Validation
+Every validation function takes the complete object as an argument making it very simple to handle basic conditionals.
+
+```tsx
+import React from 'react';
+import { useValidation } from '@de-formed/react-validations';
+
+const usePersonValidation = () => {
+  return useValidation<Person>({
+    name: [
+      {
+        error: 'Name is required.',
+        validation: ({ name }) => name.length > 0,
+      },
+      {
+        error: ({ name }) => `${name} is not Bob Ross.',
+        validation: ({ name, isBobRoss }) =>
+          isBobRoss
+            ? name === 'Bob Ross' 
+            : true,
+      },
+    ],
+  });
+};
+
+```
 ***
 
 ## Co-dependent Validation
