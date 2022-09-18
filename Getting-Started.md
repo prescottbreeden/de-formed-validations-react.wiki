@@ -395,7 +395,7 @@ export const SignupForm: React.FC<FormProps> = ({ onChange, user }) => {
     query(user.email)
       .then((bool: boolean) => mounted.current && setDuplicateUser(bool)) 
       .catch(() => undefined); // handle error
-      .finally(() => setFetchingDupeUser(false))
+      .finally(() => mounted.current && setFetchingDupeUser(false))
   }
 
   const handleEmailBlur = (event: React.ChangeEvent<HTMLInputElement>) => {
