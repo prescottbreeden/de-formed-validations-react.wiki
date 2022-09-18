@@ -1,6 +1,47 @@
-- Co-dependent Validations
+- Simple Validation
+- Conditional Validation
+- Co-dependent Validation
 - Nested Validation Schemas
 - Recursive Validation Schemas
+
+***
+
+## Simple Form Validation
+
+```tsx
+import { useValidation } from '@de-formed/react-validations';
+
+const usePersonValidation = () => {
+  return useValidation<Person>({
+    name: [
+      {
+        error: 'Name is required.',
+        validation: ({ name }) => firstName.length > 0,
+      }
+    ],
+  });
+};
+
+const PersonForm = ({ person, onChange }) => {
+  const { getError, validateOnChange, validateOnBlur } = usePersonValidation();
+
+  return (
+    <>
+      <div>
+        <label>Name</label>
+        <input
+          name="name"
+          onBlur={validateOnBlur(person)}
+          onChange={validateOnChange(onChange, person)}
+          value={person.name}
+        />
+        {getError('name') && <p>{getError('name')}</p>}
+      </div>
+      <button onClick={handleSubmit}>Submit</button>
+    </>
+  );
+};
+```
 
 ***
 
