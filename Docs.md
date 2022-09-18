@@ -55,7 +55,7 @@ export const PersonValidation = () => useValidation<Person>({
 ***
 
 ### getAllErrors
-Get an array of all errors stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getAllErrors will return an array.
+Get an array of all errors stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getAllErrors will return an array. Order of errors on a property on the validationState are ranked by the order in which validations are defined in the [validationSchema](#validationSchema).
 
 #### Example:
 ```tsx
@@ -71,7 +71,7 @@ const errors = getAllErrors('age');
 ***
 
 ### getError
-Get the first error stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getError will return an empty string.
+Get the first error stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getError will return an empty string. Order of errors on a property on the validationState are ranked by the order in which validations are defined in the [validationSchema](#validationSchema).
 
 #### Example:
 ```tsx
@@ -126,6 +126,10 @@ setValidationState({
     errors: ['must be bob ross'],
   },
   age: {
+    isValid: true,
+    errors: [],
+  },
+  pets: {
     isValid: true,
     errors: [],
   },
