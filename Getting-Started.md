@@ -358,7 +358,7 @@ const handleSubmit = () => {
 
 ## Asynchronous Validations
 
-De-Formed does not support asynchronous validations for the following reasons:
+De-Formed does not support asynchronous validations for several reasons. The top three are:
 
 1. Asynchronous validations are only required if the potential lack of integrity of a form will impede a user from continuing to interact and supply additional information on the form. These circumstances are rare and far too important to abstract behind the scenes where potential errors might become more difficult to debug.
 2. There are too many moving parts to anticipate the requirements of an asynchronous validation without significant overhead that will poorly abstract the problem without becoming a leaky mess. Such moving parts include, but are not limited to: 
@@ -366,9 +366,7 @@ De-Formed does not support asynchronous validations for the following reasons:
     2. handling API errors and integrating them with an application's preferred strategy of displaying errors to a user
     3. potential a11y issues that lower the consistency of application error handling around API requests
     4. properly handling debouncing and being able to customize debouncing since inputs can have a high degree of variance in the number of events they produce (e.g. a checkbox field vs a textarea field vs a select box being used with keyboard controls)
-3. Asynchronous validations open the door to causing validation operations to be potentially blocking. 
-4. Asynchronous validations remove the ability to unit-test validation schemas unless they are mocked, however, the data being mocked will be assumed based on the behavior of the API, thus making tests brittle against changes in API logic that does the actual validation. 
-5. All forms already have asynchronous validations with the submit button.
+3. All forms already have asynchronous validations with the submit button.
 
 By the time all of these concerns are addressed, there would be no remaining encapsulation of the functionality of the library. All of these issues are seen throughout existing form libraries that offer asynchronous validations which are riddled with open issues, bugs, and often implemented at the expense of the UX. You will be hard pressed to find an average user who leapt with joy that an error was delivered to them faster, before they hit submit, while they were still working on filling out their data in a form, however it is not hard to find a user who leaps with joy when a form auto-saves their progress. It is easy to forget who we are programming for. 
 
