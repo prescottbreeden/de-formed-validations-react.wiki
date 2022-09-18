@@ -37,7 +37,6 @@ const PersonForm = ({ person, onChange }) => {
         />
         {getError('name') && <p>{getError('name')}</p>}
       </div>
-      <button onClick={handleSubmit}>Submit</button>
     </>
   );
 };
