@@ -368,8 +368,7 @@ De-Formed does not support asynchronous validations for the following reasons:
     4. properly handling debouncing and being able to customize debouncing since inputs can have a high degree of variance in the number of events they produce (e.g. a checkbox field vs a textarea field vs a select box being used with keyboard controls)
 3. Asynchronous validations open the door to causing validation operations to be potentially blocking. 
 4. Asynchronous validations remove the ability to unit-test validation schemas unless they are mocked, however, the data being mocked will be assumed based on the behavior of the API, thus making tests brittle against changes in API logic that does the actual validation. 
-5. If validations are not synchronous, you lose the ability to use validation functions in control flow which is an invaluable feature
-6. All forms already have asynchronous validations with the submit button.
+5. All forms already have asynchronous validations with the submit button.
 
 By the time all of these concerns are addressed, there would be no remaining encapsulation of the functionality of the library. All of these issues are seen throughout existing form libraries that offer asynchronous validations which are riddled with open issues, bugs, and often implemented at the expense of the UX. You will be hard pressed to find an average user who leapt with joy that an error was delivered to them faster, before they hit submit, while they were still working on filling out their data in a form, however it is not hard to find a user who leaps with joy when a form auto-saves their progress. It is easy to forget who we are programming for. 
 
