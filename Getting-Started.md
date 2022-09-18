@@ -543,7 +543,7 @@ We might look at this and think it's still too much repetition for our liking, s
 
 ```tsx
 // in a utils file (note: types import from @de-formed/base)
-const stringRequiredValidation = <T>(property: string): ValidationProps<T> => ({
+const stringRequired = <T>(property: string): ValidationProps<T> => ({
   error: `${titleCase(property)} is required`,
   validation: pipe(get(property), stringIsNotEmpty),
 })
@@ -551,8 +551,8 @@ const stringRequiredValidation = <T>(property: string): ValidationProps<T> => ({
 // back in our schema
 export const useUserValidation = () => {
   return useValidation<User>({
-    firstName: [stringRequiredValidation('firstName')],
-    lastName: [stringRequiredValidation('lastName')],
+    firstName: [stringRequired('firstName')],
+    lastName: [stringRequired('lastName')],
   })
 }
 ```
