@@ -8,14 +8,15 @@
 React hook that receives the validation schema as its argument. Schemas are represented by a property name and an array of validation properties containing an error message and a validation function. 
 
 Validation will return an object that contains:
-* getAllErrors
+* [getAllErrors](#getAllErrors)
 * [getError](#getError)
 * [getFieldValid](#getFieldValid)
 * [isValid](#isValid)
 * [resetValidationState](#resetValidationState)
-* setValidationState
+* [setValidationState](#setValidationState)
 * [validate](#validate)
 * [validateAll](#validateAll)
+* [validateAllIfTrue](#validateAllIfTrue)
 * [validateIfTrue](#validateIfTrue)
 * [validateOnBlur](#validateOnBlur)
 * [validateOnChange](#validateOnChange)
@@ -51,6 +52,10 @@ export const PersonValidation = () => useValidation<Person>({
   ],
 });
 ```
+***
+
+### getAllErrors
+Get an array of all errors stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getAllErrors will return an array.
 
 ***
 
@@ -96,6 +101,10 @@ A function that returns a boolean that will be true if there are no errors in th
 const { isValid } = PersonValidation();
 // isValid() --> true
 ```
+***
+
+### setValidationState
+A function that will set on object on the validation state.  Useful for situations where you need to render errors from an API or if you need to manually set the validation state to a particular state.
 
 ***
 
