@@ -21,7 +21,7 @@ Validation will return an object that contains:
 * [validationErrors](#validationErrors)
 * [validationState](#validationState)
 
-#### Example:
+**Example:**
 ```ts
 import { useValidation } from '@de-formed/react-validations';
 
@@ -65,7 +65,7 @@ The validationSchema defines the properties you wish to define for your validati
 
 Typically, it makes the most sense to pass the schema directly as the argument to [useValidation](#useValidation); however, there may be instances where defining the schema as a separate object is useful, such as when validating recursive types.
 
-#### Example:
+**Example:**
 ```tsx
 const validationSchema: ValidationSchema<Person> = {
   name: [
@@ -96,7 +96,7 @@ const validationSchema: ValidationSchema<Person> = {
 ### getAllErrors
 Get an array of all errors stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getAllErrors will return an array. Order of errors on a property on the validationState are ranked by the order in which validations are defined in the [validationSchema](#validationSchema).
 
-#### Example:
+**Example:**
 ```tsx
 import { PersonValidation } from '...';
 const { getAllErrors } = PersonValidation();
@@ -112,7 +112,7 @@ const errors = getAllErrors('age');
 ### getError
 Get the first error stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema or there are no current errors for the property, getError will return an empty string. Order of errors on a property on the validationState are ranked by the order in which validations are defined in the [validationSchema](#validationSchema).
 
-#### Example:
+**Example:**
 ```tsx
 import { PersonValidation } from '...';
 const { validate } = PersonValidation();
@@ -129,7 +129,7 @@ const error = getError('age');
 ### getFieldValid
 Get the current valid state stored for a property on the [validationState](#validationState). If the property does not exist on the validation schema, getFieldValid will return true by default.
 
-#### Example:
+**Example:**
 ```tsx
 import { PersonValidation } from '...';
 const { getFieldValid, validate } = PersonValidation();
@@ -146,7 +146,7 @@ const valid = getFieldValid('age');
 ### isValid
 A function that returns a boolean that will be true if there are no errors in the [validationState](#validationState). It takes an optional state argument if you want to evaluate a different validation state than the one it is bound to.
 
-#### Example:
+**Example:**
 ```tsx
 const { isValid } = PersonValidation();
 // isValid() --> true
@@ -156,7 +156,7 @@ const { isValid } = PersonValidation();
 ### setValidationState
 A function that will set on object on the validation state.  Useful for situations where you need to render errors from an API or if you need to manually set the validation state to a particular state.
 
-#### Example:
+**Example:**
 ```tsx
 const { getError, setValidationState } = PersonValidation();
 setValidationState({
@@ -184,7 +184,7 @@ const error = getError('name')
 ### resetValidationState
 A function that will reset the validation state to its initial truthy state by calling the initial constructor function on the schema under the hood.  Useful for situations where either an already rendered form may dynamically receive new data on an event and the previous validation state needs to be cleared or if a form needs to be cleared of all data.
 
-#### Example:
+**Example:**
 ```tsx
 import { PersonValidation } from '...';
 const { resetValidationState } = PersonValidation();
@@ -197,7 +197,7 @@ resetValidationState();
 ### validate
 Executes a validation function on a value, sets `dirty` for the field to true, and updates the [validationState](#validationState). Returns true if all validations pass. Returns false if any validations fail.
 
-#### Example:
+**Example:**
 ```tsx
 import { PersonValidation } from '...';
 const { validate } = PersonValidation();
@@ -211,7 +211,7 @@ const validation = validate('name', { name: 'Bob Ross' });
 ### validateAll
 Reduces all keys of the validation schema to execute every validation function defined against a value and then updates the [validationState](#validationState). Returns true if all validations pass.
 
-#### Example:
+**Example:**
 ```tsx
 const validation = validateAll(person);
 // validation --> boolean
@@ -238,7 +238,7 @@ A function that takes state as an argument and returns a new function which take
 
 _This function is syntactic sugar and is identical to calling **validate** on a blur event._
 
-#### Example:
+**Example:**
 ```ts
 const handleBlur = handleOnBlur(state);
 ```
@@ -253,7 +253,7 @@ A function that takes as its arguments 1) a function which receives an onChange 
 
 _This function is syntactic sugar and is identical to calling **validateIfDirty** from inside the onChange function._
 
-#### Example:
+**Example:**
 ```ts
 const onChange = (event: any) => { ... };
 const handleChange = handleOnChange(onChange, state);
