@@ -155,19 +155,19 @@ A function that will set on object on the validation state.  Useful for situatio
 const { getError, setValidationState } = PersonValidation();
 setValidationState({
   name: {
-    isDirty: true,
-    isValid: false,
+    dirty: true,
     errors: ['must be bob ross'],
+    isValid: false,
   },
   age: {
-    isDirty: false,
-    isValid: true,
+    dirty: false,
     errors: [],
+    isValid: true,
   },
   pets: {
-    isDirty: false
-    isValid: true,
+    dirty: false,
     errors: [],
+    isValid: true,
   },
 })
 const error = getError('name')
@@ -189,7 +189,7 @@ resetValidationState();
 ***
 
 ### validate
-Executes a validation function on a value, sets `isDirty` for the field to true, and updates the [validationState](#validationState). Returns true if all validations pass. Returns false if any validations fail.
+Executes a validation function on a value, sets `dirty` for the field to true, and updates the [validationState](#validationState). Returns true if all validations pass. Returns false if any validations fail.
 
 #### Example:
 ```tsx
@@ -269,9 +269,9 @@ A read-only object that tracks the validation information defined by the schema.
 ```tsx
 interface ValidationState {
   [key: string]: {
-    isDirty: boolean;
-    isValid: boolean;
+    dirty: boolean;
     errors: string[];
+    isValid: boolean;
   };
 };
 ```
