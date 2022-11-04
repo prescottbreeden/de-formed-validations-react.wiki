@@ -1,8 +1,6 @@
-## Ellipsis in Documentation
-### {...}
-```{...}``` represents unimportant code or unspecified file locations which have been removed from the example for clarity.
+Jump to [Auto-Props](#auto-props)
 
-***
+## Validation Object
 
 ### useValidation
 React hook that receives the validation schema as its argument. Schemas are represented by a property name and an array of validation properties containing an error message and a validation function. 
@@ -284,3 +282,92 @@ interface ValidationState {
 };
 ```
 
+***
+
+## Auto-Props
+
+Auto-props are functions that generate basic schema props for validations. Error messages can be provided as optional arguments and can be either a string or a function that takes the field value and returns a string.
+
+Available Auto-Props are:
+* [required](#required) (string/number)
+* [matches](#matches) (string)
+* [shorterThan](#shorterThan) (string)
+* [longerThan](#longerThan) (string)
+* [min](#min) (number)
+* [max](#max) (number)
+* [is](#is) (any type, also accepts a predicate function)
+
+_Dates are not handled by Auto-Props. Please use the regular schema syntax for date validations and provide your own logic for date normalization._
+
+### required
+Checks if a string or number has been provided.
+```ts
+import { required } from '@de-formed/base'
+
+const personSchema: ValidationSchema<Person> = {
+  name: [required()],
+  age: [required('custom error message')]
+}
+```
+
+### matches
+Checks a regular expression against a string value.
+```ts
+import { matches } from '@de-formed/base'
+
+const personSchema: ValidationSchema<Person> = {
+  name: [matches(/bob ross/, 'Must be bob ross')],
+}
+```
+
+### shorterThan
+Checks if a string is shorter than a given length.
+```ts
+import { shorterThan } from '@de-formed/base'
+
+const personSchema: ValidationSchema<Person> = {
+  name: [shorterThan(5)],
+}
+```
+
+### longerThan
+Checks if a string is longer than a given length.
+```ts
+import { longerThan } from '@de-formed/base'
+
+const personSchema: ValidationSchema<Person> = {
+  name: [longerThan(10)],
+}
+```
+
+### min
+Checks if a number meets a minimum value provided.
+```ts
+import { min } from '@de-formed/base'
+
+const personSchema: ValidationSchema<Person> = {
+  age: [min(42)]
+}
+```
+
+### max
+Checks if a number meets a maximum value provided.
+```ts
+import { max } from '@de-formed/base'
+
+const personSchema: ValidationSchema<Person> = {
+  age: [max(42)]
+}
+```
+
+### is
+Checks a value or a predicate function against the value of the field. Error argument is optional but you should pass an error message if you are using a predicate function.
+
+```ts
+import { is } from '@de-formed/base'
+
+const personSchema: ValidationSchema<Person> = {
+  name: [is('bob ross')],
+  age: [is((n) => n % 2 === 0, 'Age must be even')]
+}
+```
