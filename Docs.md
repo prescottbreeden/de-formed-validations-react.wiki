@@ -52,6 +52,14 @@ export const PersonValidation = () => useValidation<Person>({
   ],
 });
 ```
+
+#### Using Yup
+
+To use a Yup schema, pass your yup schema to `useValidation` and a config object as the second argument:
+```ts
+export const PersonValidation = () => useValidation(yupSchema, { yup: true})
+```
+
 ***
 
 ### validationSchema
