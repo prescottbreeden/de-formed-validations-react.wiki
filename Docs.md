@@ -16,8 +16,8 @@ Validation will return an object that contains:
 * [setValidationState](#setValidationState)
 * [validate](#validate)
 * [validateAll](#validateAll)
-* [validateAllIfTrue](#validateAllIfTrue)
-* [validateIfTrue](#validateIfTrue)
+* [validateAllIfDirty](#validateAllIfDirty)
+* [validateIfDirty](#validateIfDirty)
 * [validateOnBlur](#validateOnBlur)
 * [validateOnChange](#validateOnChange)
 * [validationErrors](#validationErrors)
@@ -155,14 +155,17 @@ A function that will set on object on the validation state.  Useful for situatio
 const { getError, setValidationState } = PersonValidation();
 setValidationState({
   name: {
+    isDirty: true,
     isValid: false,
     errors: ['must be bob ross'],
   },
   age: {
+    isDirty: false,
     isValid: true,
     errors: [],
   },
   pets: {
+    isDirty: false
     isValid: true,
     errors: [],
   },
@@ -186,7 +189,7 @@ resetValidationState();
 ***
 
 ### validate
-Executes a validation function on a value and updates the [validationState](#validationState). Returns true if all validations pass. Returns false if any validations fail. Validate is the function behind the scenes that generates all updates to the validationState.
+Executes a validation function on a value, sets `isDirty` for the field to true, and updates the [validationState](#validationState). Returns true if all validations pass. Returns false if any validations fail.
 
 #### Example:
 ```tsx
@@ -210,21 +213,16 @@ const validation = validateAll(person);
 
 ***
 
-### validateIfTrue
-Updates the [validationState](#validationState) if the validation succeeds. Returns the boolean result of the validation function. End-user research has shown that it is a best practice to avoid showing errors while a user is in the process of entering data in an input. In these patterns, onBlur or submission events will typically drive error generation, and validateIfTrue will listen for when a user reaches a valid state so any errors that are already present are immediately removed. 
+### validateIfDirty
+Updates the [validationState](#validationState) if `dirty` is true. Returns the boolean result of the validation function.
 
 ```tsx
 // Name is required example
 
-state.name = '';
-const validation = validateIfTrue('name', state);
-// validation --> false
-// validationState --> no change
+validate('name', { name: '' }) // -> false (sets dirty to true)
+validateIfDirty('name', { name: '' }); // -> false
 
-state.name = 'Chuck Norris';
-const validation = validateIfTrue('name', state);
-// validation --> true
-// validationState --> updated
+validateIfDirty('name', { name: 'Chuck Norris' }); // -> true (because dirty was set by validate)
 ```
 
 ***
@@ -245,9 +243,9 @@ const handleBlur = handleOnBlur(state);
 ***
 
 ### validateOnChange
-A function that takes as its arguments 1) a function which receives an onChange event, 2) state, and returns a new function which takes an onChange event as an argument and calls [validateIfTrue](#validateIfTrue) on the property matching the name of the event. 
+A function that takes as its arguments 1) a function which receives an onChange event, 2) state, and returns a new function which takes an onChange event as an argument and calls [validateIfDirty](#validateIfDirty) on the property matching the name of the event. 
 
-_This function is syntactic sugar and is identical to calling **validateIfTrue** from inside the onChange function._
+_This function is syntactic sugar and is identical to calling **validateIfDirty** from inside the onChange function._
 
 #### Example:
 ```ts
@@ -271,6 +269,7 @@ A read-only object that tracks the validation information defined by the schema.
 ```tsx
 interface ValidationState {
   [key: string]: {
+    isDirty: boolean;
     isValid: boolean;
     errors: string[];
   };
